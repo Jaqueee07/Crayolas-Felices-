@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crayolas Felices | Catálogo Oficial Crayola</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (divertida y redondeada) e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        crayola: {
+                            yellow: '#FFB800',
+                            green: '#00A859',
+                            blue: '#0095D9',
+                            red: '#EE2737',
+                            purple: '#7D3F98',
+                            orange: '#FF6B00',
+                            bg: '#FFFDF7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados y animaciones suaves */
+        body {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FFB80022 1.5px, transparent 1.5px), radial-gradient(#0095D922 1.5px, #FFFDF7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+        /* Ocultar barra de scroll horizontal en categorías manteniendo funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-bounce-short {
+            animation: bounce-short 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Franja decorativa superior estilo arcoíris Crayola -->
+    <div class="h-2.5 w-full flex">
+        <div class="flex-1 bg-crayola-red"></div>
+        <div class="flex-1 bg-crayola-orange"></div>
+        <div class="flex-1 bg-crayola-yellow"></div>
+        <div class="flex-1 bg-crayola-green"></div>
+        <div class="flex-1 bg-crayola-blue"></div>
+        <div class="flex-1 bg-crayola-purple"></div>
+    </div>
+
+    <!-- Header / Barra de navegación fija -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b-2 border-yellow-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <!-- Logo y Nombre -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-crayola-yellow via-crayola-orange to-crayola-red flex items-center justify-center text-white shadow-md transform -rotate-3">
+                    <!-- Icono SVG de Crayola -->
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2l4 4L7 21l-5 1 1-5L18 2z"></path>
+                        <path d="M15 5l4 4"></path>
+                        <path d="M9 11l4 4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-crayola-red via-crayola-orange to-crayola-blue bg-clip-text text-transparent">
+                        Crayolas Felices
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium hidden sm:block">¡Todo el color y magia de Crayola en un solo lugar!</p>
+                </div>
+            </div>
+
+            <!-- Acciones Derecha: Modo Admin y Botón de Carrito -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleAdminModal()" title="Administrar Catálogo" class="p-2.5 rounded-2xl bg-slate-100 hover:bg-purple-100 text-slate-600 hover:text-crayola-purple transition-colors flex items-center gap-1.5 text-sm font-semibold">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span class="hidden md:inline">Administrar</span>
+                </button>
+
+                <button onclick="toggleCart(true)" id="header-cart-btn" class="relative flex items-center gap-2 bg-crayola-green hover:bg-emerald-600 text-white font-display font-semibold px-4 py-2.5 rounded-2xl shadow-md shadow-emerald-200 transition-all active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Mi Pedido</span>
+                    <span id="cart-badge" class="bg-crayola-yellow text-slate-900 text-xs font-extrabold px-2 py-0.5 rounded-full shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Hero Alegre -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-crayola-blue via-sky-500 to-crayola-purple p-6 sm:p-8 text-white shadow-lg">
+            <!-- Círculos decorativos de fondo -->
+            <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-crayola-yellow/30 blur-xl"></div>
+            <div class="absolute right-24 -bottom-10 w-36 h-36 rounded-full bg-crayola-red/30 blur-xl"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-bold text-yellow-200 mb-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Productos 100% Originales Marca Crayola
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight mb-2">
+                        ¡Dale vida a tu imaginación con los mejores colores!
+                    </h2>
+                    <p class="text-sky-100 text-sm sm:text-base">
+                        Elige tus crayolas, plumones, colores, peluches y juguetes favoritos. Arma tu carrito y envíanos tu pedido directo por WhatsApp.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <a href="https://wa.me/525584955930?text=Hola%20Crayolas%20Felices,%20tengo%20una%20duda%20sobre%20sus%20productos" target="_blank" class="inline-flex items-center gap-2 bg-white text-crayola-blue hover:bg-yellow-50 font-bold px-4 py-2.5 rounded-2xl shadow-md transition-transform active:scale-95 text-sm">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-crayola-green"></i>
+                        Chat Directo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buscador y Filtros por Categoría -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+        <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <!-- Barra de búsqueda -->
+            <div class="relative w-full md:w-80 shrink-0">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" oninput="filterProducts()" placeholder="Buscar plumones, crayolas, peluches..." 
+                    class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-100 focus:border-crayola-blue focus:bg-white focus:outline-none text-sm transition-colors">
+            </div>
+
+            <!-- Botones de Categoría -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+                <!-- Se renderizan dinámicamente con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuadrícula de Productos -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow w-full">
+        <div class="flex items-center justify-between mb-4">
+            <h3 id="catalog-title" class="font-display text-xl sm:text-2xl font-bold text-slate-800">Todos los Productos</h3>
+            <span id="products-count" class="text-sm font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">0 artículos</span>
+        </div>
+
+        <!-- Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Tarjetas generadas con JS -->
+        </div>
+
+        <!-- Estado vacío cuando no hay coincidencias -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border-2 border-dashed border-slate-200 my-4">
+            <div class="w-16 h-16 bg-yellow-100 text-crayola-yellow rounded-full flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-display text-xl font-bold text-slate-700 mb-1">No encontramos ese producto</h4>
+            <p class="text-slate-500 text-sm mb-4">Intenta buscar con otra palabra o selecciona otra categoría.</p>
+            <button onclick="resetFilters()" class="bg-crayola-blue text-white font-semibold px-5 py-2.5 rounded-2xl hover:bg-sky-600 transition-colors">
+                Ver todo el catálogo
+            </button>
+        </div>
+    </main>
+
+    <!-- Botón Flotante de Carrito en Móvil -->
+    <div id="mobile-floating-cart" class="fixed bottom-4 left-4 right-4 z-30 sm:hidden hidden">
+        <button onclick="toggleCart(true)" class="w-full bg-crayola-green text-white font-display font-bold py-3.5 px-5 rounded-2xl shadow-xl shadow-emerald-900/20 flex items-center justify-between border-2 border-white">
+            <div class="flex items-center gap-2">
+                <span id="mobile-cart-count" class="bg-crayola-yellow text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-full">0</span>
+                <span>Ver mi carrito</span>
+            </div>
+            <span id="mobile-cart-total" class="text-lg">$0 MXN</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t-2 border-yellow-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-display text-xl font-bold text-crayola-red">Crayolas Felices</span>
+                <p class="text-sm text-slate-500 mt-1">Colores, Crayolas, Plumones, Peluches y Juguetes 100% Crayola.</p>
+            </div>
+            <div class="flex flex-col sm:items-end gap-1">
+                <a href="https://wa.me/525584955930" target="_blank" class="inline-flex items-center gap-2 text-crayola-green font-bold hover:underline">
+                    <i data-lucide="phone" class="w-4 h-4"></i> WhatsApp: 55 8495 5930
+                </a>
+                <p class="text-xs text-slate-400">Pedidos rápidos y seguros directo a nuestro WhatsApp</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PANEL LATERAL (DRAWER) DEL CARRITO DE COMPRAS -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header del carrito -->
+        <div class="p-5 bg-gradient-to-r from-crayola-yellow to-crayola-orange text-slate-900 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-white p-2 rounded-xl text-crayola-orange shadow-xs">
+                    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold leading-none">Tu Carrito Feliz</h3>
+                    <p class="text-xs font-semibold text-slate-800/80 mt-0.5">Revisa tu lista antes de enviar</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 bg-white/80 hover:bg-white rounded-xl text-slate-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de items en el carrito -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50/50">
+            <!-- Se llena dinámicamente -->
+        </div>
+
+        <!-- Formulario de datos del cliente y envío WhatsApp -->
+        <div id="cart-footer" class="p-5 bg-white border-t border-slate-200 space-y-3">
+            <div class="space-y-2">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tu Nombre *</label>
+                    <input type="text" id="customer-name" placeholder="Ej. María López" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-crayola-green">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Notas o dirección de entrega (opcional)</label>
+                    <input type="text" id="customer-notes" placeholder="Ej. Entrega en estación del metro / envío..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-crayola-green">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-dashed border-slate-200">
+                <span class="text-slate-600 font-semibold">Total estimado:</span>
+                <span id="cart-total-price" class="font-display text-2xl font-bold text-crayola-blue">$0 MXN</span>
+            </div>
+
+            <button onclick="sendWhatsAppOrder()" class="w-full bg-crayola-green hover:bg-emerald-600 text-white font-display font-bold text-lg py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-200 flex items-center justify-center gap-2 transition-all active:scale-98">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- MODAL DE ADMINISTRACIÓN (Para agregar/editar/eliminar productos fácilmente) -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 bg-crayola-purple text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="wand-2" class="w-6 h-6"></i>
+                    <h3 class="font-display text-xl font-bold">Administrar Catálogo Crayolas Felices</h3>
+                </div>
+                <button onclick="toggleAdminModal()" class="p-1.5 bg-white/20 hover:bg-white/30 rounded-xl transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- Formulario para agregar o editar producto -->
+                <form id="product-form" onsubmit="saveProduct(event)" class="bg-purple-50/70 p-4 rounded-2xl border border-purple-100 space-y-3">
+                    <h4 id="form-title" class="font-display font-bold text-crayola-purple text-base">Agregar Nuevo Producto</h4>
+                    <input type="hidden" id="edit-product-id">
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Nombre del producto *</label>
+                            <input type="text" id="prod-name" required placeholder="Ej. Crayolas Jumbo 12 pzas" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Categoría *</label>
+                            <select id="prod-category" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="Colores">Colores</option>
+                                <option value="Crayolas">Crayolas</option>
+                                <option value="Plumones">Plumones</option>
+                                <option value="Peluches">Peluches</option>
+                                <option value="Juguetes">Juguetes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Precio (MXN) *</label>
+                            <input type="number" id="prod-price" required min="1" step="1" placeholder="Ej. 120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Color de tarjeta / Emoji</label>
+                            <select id="prod-theme" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option value="yellow">Amarillo Crayola 🖍️</option>
+                                <option value="blue">Azul Cielo 🧸</option>
+                                <option value="red">Rojo Coral 🎨</option>
+                                <option value="green">Verde Manzana ✏️</option>
+                                <option value="purple">Morado Mágico 🦄</option>
+                                <option value="orange">Naranja Brillante 🎁</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Descripción corta *</label>
+                        <input type="text" id="prod-desc" required placeholder="Ej. Colores vibrantes no tóxicos, ideales para preescolar." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">URL de Imagen (Opcional - si lo dejas vacío usa ilustración Crayola)</label>
+                        <input type="url" id="prod-image" placeholder="https://ejemplo.com/foto-crayola.jpg" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="prod-available" checked class="w-4 h-4 rounded text-crayola-purple">
+                            Disponible en inventario
+                        </label>
+                        <div class="flex gap-2">
+                            <button type="button" id="cancel-edit-btn" onclick="resetAdminForm()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Cancelar</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold bg-crayola-purple text-white hover:bg-purple-800 shadow-sm">
+                                Guardar Producto
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Lista rápida para editar/eliminar existentes -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-display font-bold text-slate-700">Productos Actuales (<span id="admin-prod-count">0</span>)</h4>
+                        <button onclick="downloadUpdatedHTML()" class="inline-flex items-center gap-1.5 text-xs font-bold bg-crayola-blue text-white px-3 py-1.5 rounded-xl hover:bg-sky-600 shadow-xs" title="Descarga el archivo HTML con tus cambios guardados para subirlo a GitHub">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar HTML Actualizado
+                        </button>
+                    </div>
+                    <div id="admin-products-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Lista generada con JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST (Sin usar alert) -->
+    <div id="toast" class="fixed bottom-20 sm:bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border border-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-crayola-yellow"></span>
+            <span id="toast-message">Producto agregado</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DATOS INICIALES DEL CATÁLOGO CRAYOLA
+        // ==========================================
+        const WHATSAPP_NUMBER = "525584955930";
+        const CATEGORIES = ["Todos", "Colores", "Crayolas", "Plumones", "Peluches", "Juguetes"];
+
+        // Catálogo predeterminado (puedes editarlo desde el botón "Administrar" en la web)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: "Plumones Crayola SuperTips 50 Piezas",
+                category: "Plumones",
+                price: 285,
+                desc: "Punta cónica versátil para trazos finos y gruesos, ideales para lettering y colorear. Lavables.",
+                theme: "purple",
+                image: "",
+                available: true
+            },
+            {
+                id: 2,
+                name: "Crayolas Clásicas Caja 24 Piezas",
+                category: "Crayolas",
+                price: 45,
+                desc: "Las clásicas crayolas de cera Crayola con colores brillantes y doble envoltura resistente.",
+                theme: "yellow",
+                image: "",
+                available: true
+            },
+            {
+                id: 3,
+                name: "Lápices de Colores Crayola 36 Piezas",
+                category: "Colores",
+                price: 165,
+                desc: "Minas suaves y resistentes de madera reforestada, preafilados y listos para usar.",
+                theme: "green",
+                image: "",
+                available: true
+            },
+            {
+                id: 4,
+                name: "Peluche Crayola Crayon Azul Cerúleo (30 cm)",
+                category: "Peluches",
+                price: 240,
+                desc: "Suave y abrazable peluche oficial en forma de crayola azul con carita feliz bordada.",
+                theme: "blue",
+                image: "",
+                available: true
+            },
+            {
+                id: 5,
+                name: "Maletín de Arte Crayola Inspiration 140 Pzas",
+                category: "Juguetes",
+                price: 590,
+                desc: "Estuche portátil lleno de crayolas, plumones lavables, lápices de colores y hojas de dibujo.",
+                theme: "red",
+                image: "",
+                available: true
+            },
+            {
+                id: 6,
+                name: "Peluche Crayola Crayon Amarillo Diente de León",
+                category: "Peluches",
+                price: 240,
+                desc: "Peluche súper suave edición coleccionable color amarillo brillante. Ideal para regalo.",
+                theme: "yellow",
+                image: "",
+                available: true
+            },
+            {
+                id: 7,
+                name: "Plumones Crayola Lavables Punta Gruesa 10 Pzas",
+                category: "Plumones",
+                price: 95,
+                desc: "Fórmula Ultra-Clean que se lava fácilmente de la piel, ropa y paredes.",
+                theme: "orange",
+                image: "",
+                available: true
+            },
+            {
+                id: 8,
+                name: "Colores Crayola Doble Punta 24 Colores (12 Lápices)",
+                category: "Colores",
+                price: 110,
+                desc: "El doble de color en la mitad de espacio. Perfectos para llevar en la lapicera escolar.",
+                theme: "blue",
+                image: "",
+                available: true
+            },
+            {
+                id: 9,
+                name: "Crayolas Jumbo Crayola 16 Piezas",
+                category: "Crayolas",
+                price: 85,
+                desc: "Tamaño grande ergonómico diseñado especialmente para manitas pequeñas y preescolar.",
+                theme: "red",
+                image: "",
+                available: true
+            },
+            {
+                id: 10,
+                name: "Set Juguete Creativo Crayola Color Wonder",
+                category: "Juguetes",
+                price: 220,
+                desc: "¡Magia sin manchas! Los plumones solo pintan sobre el papel especial Color Wonder.",
+                theme: "purple",
+                image: "",
+                available: true
+            }
+        ];
+
+        // Estado de la aplicación
+        let products = JSON.parse(localStorage.getItem('crayolas_felices_products')) || DEFAULT_PRODUCTS;
+        let cart = JSON.parse(localStorage.getItem('crayolas_felices_cart')) || [];
+        let selectedCategory = "Todos";
+        let searchQuery = "";
+
+        // Paleta de temas visuales para tarjetas sin foto externa
+        const THEME_STYLES = {
+            yellow: { bg: "bg-amber-100", badge: "bg-amber-200 text-amber-900", iconColor: "text-amber-500", emoji: "🖍️" },
+            blue:   { bg: "bg-sky-100",   badge: "bg-sky-200 text-sky-900",     iconColor: "text-sky-500",   emoji: "🧸" },
+            red:    { bg: "bg-rose-100",  badge: "bg-rose-200 text-rose-900",   iconColor: "text-rose-500",  emoji: "🎨" },
+            green:  { bg: "bg-emerald-100", badge: "bg-emerald-200 text-emerald-900", iconColor: "text-emerald-500", emoji: "✏️" },
+            purple: { bg: "bg-purple-100", badge: "bg-purple-200 text-purple-900", iconColor: "text-purple-500", emoji: "✨" },
+            orange: { bg: "bg-orange-100", badge: "bg-orange-200 text-orange-900", iconColor: "text-orange-500", emoji: "🎁" }
+        };
+
+        // ==========================================
+        // 2. INICIALIZACIÓN Y RENDERIZADO
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+
+        function renderCategories() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = selectedCategory === cat;
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                        class="px-4 py-2 rounded-2xl text-sm font-display font-semibold whitespace-nowrap transition-all ${
+                            isActive 
+                            ? 'bg-crayola-blue text-white shadow-md shadow-sky-200 scale-105' 
+                            : 'bg-slate-100 text-slate-600 hover:bg-yellow-100 hover:text-slate-900'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            document.getElementById('catalog-title').textContent = 
+                category === "Todos" ? "Todos los Productos" : `Categoría: ${category}`;
+            renderCategories();
+            renderProducts();
+        }
+
+        function filterProducts() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategory = "Todos";
+            searchQuery = "";
+            document.getElementById('search-input').value = "";
+            document.getElementById('catalog-title').textContent = "Todos los Productos";
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('products-count');
+
+            const filtered = products.filter(p => {
+                const matchesCategory = selectedCategory === "Todos" || p.category === selectedCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || 
+                                      p.desc.toLowerCase().includes(searchQuery) ||
+                                      p.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'artículo' : 'artículos'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const theme = THEME_STYLES[product.theme] || THEME_STYLES.yellow;
+                const inCart = cart.find(item => item.id === product.id);
+                const qtyInCart = inCart ? inCart.qty : 0;
+
+                // Ilustración SVG personalizada si no se subió URL de foto
+                const visualContent = product.image 
+                    ? `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                       <div class="hidden w-full h-full items-center justify-center flex-col">
+                           <span class="text-5xl mb-1">${theme.emoji}</span>
+                           <span class="font-display font-bold text-xs uppercase tracking-wider opacity-60">Crayola</span>
+                       </div>`
+                    : `<div class="w-full h-full flex flex-col items-center justify-center relative p-4">
+                           <span class="text-6xl drop-shadow-xs transform group-hover:scale-110 transition-transform duration-300">${theme.emoji}</span>
+                           <span class="mt-2 px-3 py-0.5 rounded-full bg-white/80 font-display font-bold text-xs text-slate-700 shadow-2xs">CRAYOLA®</span>
+                       </div>`;
+
+                return `
+                    <article class="group bg-white rounded-3xl shadow-sm hover:shadow-xl border-2 border-slate-100 hover:border-yellow-300 overflow-hidden flex flex-col justify-between card-hover">
+                        <div>
+                            <!-- Imagen o Banner Ilustrado -->
+                            <div class="relative h-44 ${theme.bg} overflow-hidden">
+                                ${visualContent}
+                                <!-- Etiqueta Categoría -->
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold ${theme.badge} shadow-2xs">
+                                    ${product.category}
+                                </span>
+                                <!-- Estado disponibilidad -->
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${product.available ? 'bg-white/90 text-emerald-700' : 'bg-rose-600 text-white'}">
+                                    ${product.available ? '● Disponible' : 'Agotado'}
+                                </span>
+                            </div>
+
+                            <!-- Info del Producto -->
+                            <div class="p-5 pb-3">
+                                <h4 class="font-display text-lg font-bold text-slate-800 leading-snug mb-1.5 group-hover:text-crayola-blue transition-colors">
+                                    ${product.name}
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
+                                    ${product.desc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Precio y Botón Agregar -->
+                        <div class="p-5 pt-2 flex items-center justify-between gap-2 border-t border-slate-50 mt-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Precio</span>
+                                <span class="font-display text-2xl font-bold text-slate-900">$${product.price} <span class="text-xs font-sans font-semibold text-slate-500">MXN</span></span>
+                            </div>
+
+                            ${!product.available ? `
+                                <button disabled class="px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-400 font-bold text-sm cursor-not-allowed">
+                                    Agotado
+                                </button>
+                            ` : qtyInCart > 0 ? `
+                                <div class="flex items-center gap-1.5 bg-emerald-50 border-2 border-crayola-green rounded-2xl p-1">
+                                    <button onclick="updateQty(${product.id}, -1)" class="w-8 h-8 rounded-xl bg-white text-crayola-green font-bold hover:bg-emerald-100 flex items-center justify-center shadow-2xs">-</button>
+                                    <span class="w-6 text-center font-display font-bold text-slate-800 text-sm">${qtyInCart}</span>
+                                    <button onclick="updateQty(${product.id}, 1)" class="w-8 h-8 rounded-xl bg-crayola-green text-white font-bold hover:bg-emerald-600 flex items-center justify-center shadow-2xs">+</button>
+                                </div>
+                            ` : `
+                                <button onclick="addToCart(${product.id})" class="flex items-center gap-1.5 bg-crayola-yellow hover:bg-amber-400 text-slate-900 font-display font-bold px-4 py-2.5 rounded-2xl shadow-sm transition-all active:scale-95 text-sm">
+                                    <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
+                                    Agregar
+                                </button>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 3. LÓGICA DEL CARRITO DE COMPRAS
+        // ==========================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || !product.available) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, category: product.category, qty: 1 });
+            }
+
+            saveCart();
+            renderProducts();
+            updateCartUI();
+            showToast(`¡${product.name} agregado!`);
+
+            // Animación en el botón superior
+            const badge = document.getElementById('cart-badge');
+            badge.classList.remove('animate-bounce-short');
+            void badge.offsetWidth;
+            badge.classList.add('animate-bounce-short');
+        }
+
+        function updateQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            saveCart();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('crayolas_felices_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Actualizar contadores
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-total-price').textContent = `$${totalPrice.toLocaleString('es-MX')} MXN`;
+
+            // Barra flotante móvil
+            const mobileBar = document.getElementById('mobile-floating-cart');
+            if (totalItems > 0) {
+                mobileBar.classList.remove('hidden');
+                document.getElementById('mobile-cart-count').textContent = totalItems;
+                document.getElementById('mobile-cart-total').textContent = `$${totalPrice.toLocaleString('es-MX')} MXN`;
+            } else {
+                mobileBar.classList.add('hidden');
+            }
+
+            // Renderizar items dentro del panel lateral
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-10">
+                        <div class="w-20 h-20 rounded-full bg-yellow-100 text-crayola-yellow flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="font-display text-xl font-bold text-slate-700 mb-1">Tu carrito está vacío</h4>
+                        <p class="text-sm text-slate-500 max-w-xs mb-5">¡Explora nuestras crayolas, plumones y peluches para llenar tu pedido de color!</p>
+                        <button onclick="toggleCart(false)" class="bg-crayola-blue text-white font-bold px-5 py-2.5 rounded-2xl text-sm hover:bg-sky-600">
+                            Ir al catálogo
+                        </button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-crayola-purple">${item.category}</span>
+                            <h5 class="font-display font-bold text-slate-800 text-sm truncate">${item.name}</h5>
+                            <p class="text-xs font-semibold text-slate-500">$${item.price} c/u · <span class="text-crayola-blue font-bold">Subtotal: $${item.price * item.qty}</span></p>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center">-</button>
+                            <span class="w-6 text-center font-display font-bold text-sm">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="ml-1 p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg" title="Eliminar">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // ==========================================
+        // 4. ENVÍO DE PEDIDO POR WHATSAPP
+        // ==========================================
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerNotes = document.getElementById('customer-notes').value.trim();
+
+            if (!customerName) {
+                showToast("Por favor escribe tu nombre antes de enviar");
+                document.getElementById('customer-name').focus();
+                return;
+            }
+
+            let total = 0;
+            let itemsText = "";
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                itemsText += `${index + 1}. *${item.name}* (${item.qty} x $${item.price}) = *$${subtotal}*\n`;
+            });
+
+            let message = `🖍️✨ *NUEVO PEDIDO - CRAYOLAS FELICES* ✨🖍️\n\n`;
+            message += `👤 *Cliente:* ${customerName}\n`;
+            if (customerNotes) {
+                message += `📝 *Notas/Entrega:* ${customerNotes}\n`;
+            }
+            message += `\n🛍️ *Detalle del pedido:*\n${itemsText}`;
+            message += `\n💰 *TOTAL A PAGAR: $${total.toLocaleString('es-MX')} MXN*\n\n`;
+            message += `¡Hola! Me gustaría confirmar disponibilidad y forma de entrega de mi pedido. 😊`;
+
+            const encodedUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(encodedUrl, '_blank');
+        }
+
+        // ==========================================
+        // 5. PANEL DE ADMINISTRACIÓN DEL CATÁLOGO
+        // ==========================================
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderAdminList();
+            }
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-products-list');
+            document.getElementById('admin-prod-count').textContent = products.length;
+
+            list.innerHTML = products.map(p => `
+                <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-sm">
+                    <div class="truncate pr-2">
+                        <span class="font-bold text-slate-800">${p.name}</span>
+                        <span class="text-xs text-slate-500 ml-1">(${p.category} - $${p.price})</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="editProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs hover:bg-sky-200">Editar</button>
+                        <button onclick="deleteProduct(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-xs hover:bg-rose-200">Borrar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const idInput = document.getElementById('edit-product-id').value;
+            const newProductData = {
+                id: idInput ? Number(idInput) : Date.now(),
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-category').value,
+                price: Number(document.getElementById('prod-price').value),
+                theme: document.getElementById('prod-theme').value,
+                desc: document.getElementById('prod-desc').value.trim(),
+                image: document.getElementById('prod-image').value.trim(),
+                available: document.getElementById('prod-available').checked
+            };
+
+            if (idInput) {
+                const idx = products.findIndex(p => p.id === Number(idInput));
+                if (idx !== -1) products[idx] = newProductData;
+                showToast("Producto actualizado correctamente");
+            } else {
+                products.unshift(newProductData);
+                showToast("¡Nuevo producto agregado al catálogo!");
+            }
+
+            localStorage.setItem('crayolas_felices_products', JSON.stringify(products));
+            resetAdminForm();
+            renderAdminList();
+            renderProducts();
+        }
+
+        function editProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('form-title').textContent = "Editando Producto";
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-theme').value = p.theme || "yellow";
+            document.getElementById('prod-desc').value = p.desc;
+            document.getElementById('prod-image').value = p.image || "";
+            document.getElementById('prod-available').checked = p.available;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('crayolas_felices_products', JSON.stringify(products));
+            renderAdminList();
+            renderProducts();
+            showToast("Producto eliminado");
+        }
+
+        function resetAdminForm() {
+            document.getElementById('form-title').textContent = "Agregar Nuevo Producto";
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = "";
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        }
+
+        // Permite descargar el HTML con los productos editados incrustados para subirlo a GitHub Pages
+        function downloadUpdatedHTML() {
+            let currentHTML = document.documentElement.outerHTML;
+            const updatedProductsJSON = JSON.stringify(products, null, 4);
+            currentHTML = currentHTML.replace(
+                /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
+                `const DEFAULT_PRODUCTS = ${updatedProductsJSON};`
+            );
+            const blob = new Blob(["<!DOCTYPE html>\n" + currentHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Archivo index.html descargado listo para subir");
+        }
+
+        // Notificación flotante suave
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
