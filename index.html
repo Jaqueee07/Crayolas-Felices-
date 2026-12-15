@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crayolas Felices | Catálogo Oficial</title>
+  <style>
+    :root {
+      --verde: #009B4D;
+      --amarillo: #FFD100;
+      --rojo: #E31837;
+      --azul: #0072CE;
+      --morado: #7B2CBF;
+      --fondo: #FFFDF5;
+      --texto: #1F2421;
+      --gris: #6B7280;
+      --borde: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--fondo);
+      color: var(--texto);
+      padding-bottom: 90px;
+    }
+
+    /* Franja superior estilo Crayola */
+    .franja-color {
+      height: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .franja-color span:nth-child(1) { background: var(--verde); }
+    .franja-color span:nth-child(2) { background: var(--amarillo); }
+    .franja-color span:nth-child(3) { background: var(--rojo); }
+    .franja-color span:nth-child(4) { background: var(--azul); }
+    .franja-color span:nth-child(5) { background: var(--morado); }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #F3F4F6;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: var(--verde);
+      color: var(--amarillo);
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 3px solid var(--amarillo);
+      box-shadow: 0 3px 0 var(--verde);
+      letter-spacing: 0.5px;
+    }
+
+    .marca p {
+      font-size: 0.85rem;
+      color: var(--gris);
+    }
+
+    .acciones-header {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-admin {
+      background: #F3F4F6;
+      color: var(--texto);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-admin:hover {
+      background: #E5E7EB;
+    }
+
+    .btn-carrito-top {
+      background: var(--rojo);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .categorias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: #fff;
+      border: 2px solid var(--borde);
+      color: var(--texto);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .cat-btn.activa {
+      background: var(--azul);
+      color: #fff;
+      border-color: var(--azul);
+    }
+
+    .buscador {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--borde);
+      min-width: 220px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid #F3F4F6;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .card-img-wrap {
+      background: #FFF9DB;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .etiqueta-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--amarillo);
+      color: var(--texto);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .card-titulo {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--gris);
+      line-height: 1.35;
+    }
+
+    .card-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .precio {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--verde);
+    }
+
+    .btn-agregar {
+      background: var(--verde);
+      color: #fff;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+    }
+
+    /* Barra flotante de carrito */
+    .barra-carrito {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 640px);
+      background: var(--texto);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      z-index: 30;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #0b2e18;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Modales */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      background: #fff;
+      width: min(100%, 540px);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--borde);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .item-carrito, .item-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #F3F4F6;
+      gap: 8px;
+    }
+
+    .btn-eliminar {
+      background: #FEE2E2;
+      color: #B91C1C;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .nota-ayuda {
+      font-size: 0.8rem;
+      color: var(--gris);
+      background: #F9FAFB;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="franja-color">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="marca">
+        <div class="logo-badge">Crayolas Felices</div>
+        <p>100% original Crayola • Pedidos por WhatsApp</p>
+      </div>
+      <div class="acciones-header">
+        <button class="btn-admin" onclick="abrirModal('modalAdmin')">⚙️ Administrar</button>
+        <button class="btn-carrito-top" onclick="abrirModal('modalCarrito')">
+          🛒 Carrito (<span id="contadorTop">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="controles">
+      <div class="categorias" id="contenedorCategorias"></div>
+      <input
+        type="search"
+        id="buscador"
+        class="buscador"
+        placeholder="Buscar crayolas, plumones..."
+        oninput="renderProductos()"
+      />
+    </div>
+
+    <div class="grid-productos" id="gridProductos"></div>
+  </main>
+
+  <div class="barra-carrito">
+    <div>
+      <strong id="resumenCarrito">0 productos</strong>
+      <div style="font-size: 0.85rem; color: #D1D5DB;">Total: $<span id="totalBarra">0</span> MXN</div>
+    </div>
+    <button class="btn-wa" onclick="abrirModal('modalCarrito')">Ver pedido / WhatsApp</button>
+  </div>
+
+  <!-- Modal Carrito y Pedido WhatsApp -->
+  <div class="modal" id="modalCarrito">
+    <div class="modal-caja">
+      <div class="modal-top">
+        <h3>Tu pedido — Crayolas Felices</h3>
+        <button class="btn-admin" onclick="cerrarModal('modalCarrito')">✕</button>
+      </div>
+      <div id="listaCarrito"></div>
+      <div style="margin-top: 14px; font-weight: 800; font-size: 1.05rem;">
+        Total a pagar: $<span id="totalModal">0</span> MXN
+      </div>
+      <div class="form-grid" style="margin-top: 14px;">
+        <input type="text" id="nombreCliente" placeholder="Tu nombre (opcional)" />
+        <input type="text" id="notasCliente" placeholder="Notas de entrega o dudas (opcional)" />
+      </div>
+      <button class="btn-wa" style="width: 100%; padding: 13px;" onclick="enviarWhatsApp()">
+        📲 Enviar pedido a WhatsApp (55 8495 5930)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Administrar Productos -->
+  <div class="modal" id="modalAdmin">
+    <div class="modal-caja">
+      <div class="modal-top">
+        <h3>Administrar productos</h3>
+        <button class="btn-admin" onclick="cerrarModal('modalAdmin')">✕</button>
+      </div>
+      <p class="nota-ayuda">
+        Agrega o borra productos aquí. Los cambios se guardan en este navegador; si quieres que todos los vean desde su celular, copia el texto de abajo o edita la lista en tu archivo <code>index.html</code>.
+      </p>
+      <form class="form-grid" onsubmit="agregarProducto(event)">
+        <input type="text" id="prodNombre" placeholder="Nombre del producto (ej. Plumones SuperTips x20)" required />
+        <input type="number" id="prodPrecio" placeholder="Precio en MXN (ej. 120)" min="1" step="0.5" required />
+        <select id="prodCategoria" required>
+          <option value="Colores">Colores</option>
+          <option value="Crayolas">Crayolas</option>
+          <option value="Plumones">Plumones</option>
+          <option value="Peluches">Peluches</option>
+          <option value="Juguetes">Juguetes</option>
+        </select>
+        <input type="url" id="prodImagen" placeholder="Enlace de imagen (opcional)" />
+        <input type="text" id="prodDesc" placeholder="Descripción corta (opcional)" />
+        <button type="submit" class="btn-agregar" style="padding: 11px;">+ Agregar producto</button>
+      </form>
+      <h4 style="margin-bottom: 8px;">Productos actuales</h4>
+      <div id="listaAdmin"></div>
+    </div>
+  </div>
+
+  <script>
+    const TELEFONO_WHATSAPP = "525584955930";
+    const CATEGORIAS = ["Todos", "Colores", "Crayolas", "Plumones", "Peluches", "Juguetes"];
+
+    const PRODUCTOS_INICIALES = [
+      {
+        id: 1,
+        nombre: "Crayolas Clásicas Crayola",
+        precio: 45,
+        categoria: "Crayolas",
+        desc: "Caja de crayolas originales de colores vivos.",
+        img: ""
+      },
+      {
+        id: 2,
+        nombre: "Colores de Madera Crayola",
+        precio: 95,
+        categoria: "Colores",
+        desc: "Puntas resistentes ideales para escuela y dibujo.",
+        img: ""
+      },
+      {
+        id: 3,
+        nombre: "Plumones Lavables Crayola",
+        precio: 110,
+        categoria: "Plumones",
+        desc: "Tinta lavable con trazo suave y brillante.",
+        img: ""
+      },
+      {
+        id: 4,
+        nombre: "Peluche Crayola Colección",
+        precio: 220,
+        categoria: "Peluches",
+        desc: "Suave y colorido, ideal para regalo.",
+        img: ""
+      },
+      {
+        id: 5,
+        nombre: "Set Creativo Juguete Crayola",
+        precio: 185,
+        categoria: "Juguetes",
+        desc: "Diversión creativa para peques.",
+        img: ""
+      }
+    ];
+
+    let productos = JSON.parse(localStorage.getItem("cf_productos")) || PRODUCTOS_INICIALES;
+    let carrito = JSON.parse(localStorage.getItem("cf_carrito")) || [];
+    let categoriaActiva = "Todos";
+
+    function guardarEstado() {
+      localStorage.setItem("cf_productos", JSON.stringify(productos));
+      localStorage.setItem("cf_carrito", JSON.stringify(carrito));
+    }
+
+    function renderCategorias() {
+      const cont = document.getElementById("contenedorCategorias");
+      cont.innerHTML = CATEGORIAS.map(cat => `
+        <button
+          class="cat-btn ${categoriaActiva === cat ? "activa" : ""}"
+          onclick="seleccionarCategoria('${cat}')"
+        >${cat}</button>
+      `).join("");
+    }
+
+    function seleccionarCategoria(cat) {
+      categoriaActiva = cat;
+      renderCategorias();
+      renderProductos();
+    }
+
+    function renderProductos() {
+      const texto = document.getElementById("buscador").value.toLowerCase().trim();
+      const grid = document.getElementById("gridProductos");
+
+      const filtrados = productos.filter(p => {
+        const coincideCat = categoriaActiva === "Todos" || p.categoria === categoriaActiva;
+        const coincideTexto =
+          p.nombre.toLowerCase().includes(texto) ||
+          (p.desc || "").toLowerCase().includes(texto);
+        return coincideCat && coincideTexto;
+      });
+
+      if (!filtrados.length) {
+        grid.innerHTML = `<p style="color: var(--gris);">No hay productos que coincidan con tu búsqueda.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(p => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <span class="etiqueta-cat">${p.categoria}</span>
+            ${
+              p.img
+                ? `<img src="${p.img}" alt="${p.nombre}" />`
+                : `<span style="font-size: 2.5rem;">🖍️</span>`
+            }
+          </div>
+          <div class="card-body">
+            <h3 class="card-titulo">${p.nombre}</h3>
+            <p class="card-desc">${p.desc || "Producto original Crayola."}</p>
+            <div class="card-pie">
+              <span class="precio">$${Number(p.precio).toFixed(2)}</span>
+              <button class="btn-agregar" onclick="agregarAlCarrito(${p.id})">Agregar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function agregarAlCarrito(id) {
+      const prod = productos.find(p => p.id === id);
+      if (!prod) return;
+      const existente = carrito.find(item => item.id === id);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({ ...prod, cantidad: 1 });
+      }
+      guardarEstado();
+      actualizarCarritoUI();
+    }
+
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find(i => i.id === id);
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter(i => i.id !== id);
+      }
+      guardarEstado();
+      actualizarCarritoUI();
+    }
+
+    function actualizarCarritoUI() {
+      const totalUnidades = carrito.reduce((acc, i) => acc + i.cantidad, 0);
+      const totalMonto = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
+
+      document.getElementById("contadorTop").textContent = totalUnidades;
+      document.getElementById("resumenCarrito").textContent =
+        `${totalUnidades} ${totalUnidades === 1 ? "producto" : "productos"}`;
+      document.getElementById("totalBarra").textContent = totalMonto.toFixed(2);
+      document.getElementById("totalModal").textContent = totalMonto.toFixed(2);
+
+      const lista = document.getElementById("listaCarrito");
+      if (!carrito.length) {
+        lista.innerHTML = `<p style="color: var(--gris);">Tu carrito está vacío.</p>`;
+        return;
+      }
+
+      lista.innerHTML = carrito.map(item => `
+        <div class="item-carrito">
+          <div>
+            <strong>${item.nombre}</strong>
+            <div style="font-size: 0.85rem; color: var(--gris);">
+              $${Number(item.precio).toFixed(2)} c/u
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button class="btn-admin" onclick="cambiarCantidad(${item.id}, -1)">-</button>
+            <span>${item.cantidad}</span>
+            <button class="btn-admin" onclick="cambiarCantidad(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function enviarWhatsApp() {
+      if (!carrito.length) {
+        alert("Agrega al menos un producto antes de enviar tu pedido.");
+        return;
+      }
+      const nombre = document.getElementById("nombreCliente").value.trim();
+      const notas = document.getElementById("notasCliente").value.trim();
+      const total = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0).toFixed(2);
+
+      let mensaje = "¡Hola Crayolas Felices! Quiero hacer el siguiente pedido:\n\n";
+      carrito.forEach(item => {
+        mensaje += `• ${item.cantidad}x ${item.nombre} ($${(item.precio * item.cantidad).toFixed(2)})\n`;
+      });
+      mensaje += `\n*Total: $${total} MXN*`;
+      if (nombre) mensaje += `\nNombre: ${nombre}`;
+      if (notas) mensaje += `\nNotas: ${notas}`;
+
+      const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    }
+
+    function agregarProducto(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("prodNombre").value.trim();
+      const precio = parseFloat(document.getElementById("prodPrecio").value);
+      const categoria = document.getElementById("prodCategoria").value;
+      const img = document.getElementById("prodImagen").value.trim();
+      const desc = document.getElementById("prodDesc").value.trim();
+
+      if (!nombre || isNaN(precio)) return;
+
+      productos.push({
+        id: Date.now(),
+        nombre,
+        precio,
+        categoria,
+        img,
+        desc
+      });
+
+      guardarEstado();
+      e.target.reset();
+      renderProductos();
+      renderAdmin();
+    }
+
+    function eliminarProducto(id) {
+      productos = productos.filter(p => p.id !== id);
+      carrito = carrito.filter(i => i.id !== id);
+      guardarEstado();
+      renderProductos();
+      renderAdmin();
+      actualizarCarritoUI();
+    }
+
+    function renderAdmin() {
+      const lista = document.getElementById("listaAdmin");
+      lista.innerHTML = productos.map(p => `
+        <div class="item-admin">
+          <div>
+            <strong>${p.nombre}</strong>
+            <div style="font-size: 0.8rem; color: var(--gris);">
+              ${p.categoria} — $${Number(p.precio).toFixed(2)}
+            </div>
+          </div>
+          <button class="btn-eliminar" onclick="eliminarProducto(${p.id})">Eliminar</button>
+        </div>
+      `).join("");
+    }
+
+    function abrirModal(id) {
+      if (id === "modalAdmin") renderAdmin();
+      if (id === "modalCarrito") actualizarCarritoUI();
+      document.getElementById(id).classList.add("abierto");
+    }
+
+    function cerrarModal(id) {
+      document.getElementById(id).classList.remove("abierto");
+    }
+
+    renderCategorias();
+    renderProductos();
+    actualizarCarritoUI();
+  </script>
+</body>
+</html>
